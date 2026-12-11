@@ -191,6 +191,15 @@
       renderTodos();
     }
 
+    // 一键把全部待办标记为已完成
+    function completeAllTodos() {
+      todos.forEach(todo => {
+        todo.completed = true;
+      });
+      saveTodos();
+      renderTodos();
+    }
+
     addButton.addEventListener("click", addTodo);
     todoInput.addEventListener("keydown", event => {
       if (event.key === "Enter") addTodo();
