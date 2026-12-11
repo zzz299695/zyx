@@ -51,6 +51,11 @@
       margin-bottom: 12px;
     }
 
+    #completeAllButton:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
     .due {
       font-size: 14px;
       color: #888;
@@ -184,6 +189,9 @@
 
       const left = todos.filter(todo => !todo.completed).length;
       stats.textContent = `共 ${todos.length} 项，还剩 ${left} 项没完成`;
+
+      // 全部完成后禁用按钮
+      completeAllButton.disabled = left === 0;
     }
 
     function addTodo() {
