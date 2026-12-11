@@ -47,6 +47,7 @@
     }
 
     #sortButton {
+    #completeAllButton {
       margin-bottom: 12px;
     }
 
@@ -96,6 +97,7 @@
     </div>
 
     <button id="sortButton">按截止时间排序</button>
+    <button id="completeAllButton">一键全部完成</button>
 
     <ul id="todoList"></ul>
     <p id="stats"></p>
@@ -105,7 +107,11 @@
     const todoInput = document.getElementById("todoInput");
     const dueInput = document.getElementById("dueInput");
     const addButton = document.getElementById("addButton");
+<<<<<<< HEAD
     const sortButton = document.getElementById("sortButton");
+=======
+    const completeAllButton = document.getElementById("completeAllButton");
+>>>>>>> 0638eca (实现一键全部完成的按钮)
     const todoList = document.getElementById("todoList");
     const stats = document.getElementById("stats");
 
@@ -201,6 +207,7 @@
     }
 
     addButton.addEventListener("click", addTodo);
+    completeAllButton.addEventListener("click", completeAllTodos);
     todoInput.addEventListener("keydown", event => {
       if (event.key === "Enter") addTodo();
     });
