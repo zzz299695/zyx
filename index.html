@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>马克待办</title>
+  <style>
+    body {
+      max-width: 900px;
+      margin: 60px auto;
+      padding: 0 20px;
+      background: #f7f7f7;
+      color: #222;
+    }
+
+    .app {
+      background: white;
+      padding: 28px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    h1 {
+      margin-top: 0;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 10px 12px;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 10px 16px;
+      cursor: pointer;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    li span {
+      flex: 1;
+    }
+
+    li.completed span {
+      text-decoration: line-through;
+      color: #999;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <h1>马克待办</h1>
+
+    <div class="input-row">
+      <input id="todoInput" type="text" placeholder="输入一个待办事项">
+      <button id="addButton">添加</button>
+    </div>
+
+    <ul id="todoList"></ul>
+    <p id="stats"></p>
+  </div>
+
+  <script>
+    const todoInput = document.getElementById("todoInput");
+    const addButton = document.getElementById("addButton");
+    const todoList = document.getElementById("todoList");
+    const stats = document.getElementById("stats");
+
+    // 从本地存储读，没有就用默认两条
+    function loadTodos() {
+      const raw = localStorage.getItem("markTodos");
+      return raw ? JSON.parse(raw) : [
+        { text: "关注「马克的技术工作坊」", completed: false },
+        { text: "给这期 Git 教程点赞", completed: true }
+      ];
+    }
+
+    function saveTodos() {
+      localStorage.setItem("markTodos", JSON.stringify(todos));
+    }
+
+    let todos = loadTodos();
+
+    function renderTodos() {
+      todoList.innerHTML = "";
+
+      todos.forEach((todo, index) => {
+        const li = document.createElement("li");
+        if (todo.completed) {
+          li.classList.add("completed");
+        }
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = todo.completed;
+        checkbox.addEventListener("change", () => {
+          todos[index].completed = checkbox.checked;
+          saveTodos();
+          renderTodos();
+        });
+
+        const text = document.createElement("span");
+        text.textContent = todo.text;
+
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "删除";
+        deleteButton.addEventListener("click", () => {
+          todos.splice(index, 1);
+          saveTodos();
+          renderTodos();
+        });
+
+        li.appendChild(checkbox);
+        li.appendChild(text);
+        li.appendChild(deleteButton);
+        todoList.appendChild(li);
+      });
+
+      const left = todos.filter(todo => !todo.completed).length;
+      stats.textContent = `共 ${todos.length} 项，还剩 ${left} 项没完成`;
+    }
+
+    function addTodo() {
+      const text = todoInput.value.trim();
+      if (!text) return;
+
+      todos.push({ text, completed: false });
+      todoInput.value = "";
+      saveTodos();
+      renderTodos();
+    }
+
+    addButton.addEventListener("click", addTodo);
+    todoInput.addEventListener("keydown", event => {
+      if (event.key === "Enter") addTodo();
+    });
+
+    renderTodos();
+  </script>
+</body>
+</html>
